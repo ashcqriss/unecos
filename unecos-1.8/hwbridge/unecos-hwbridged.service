@@ -1,0 +1,14 @@
+[Unit]
+Description=UNECOS hardware bridge (wifi/bluetooth/drives for the browser desktop)
+After=network.target bluetooth.target
+
+[Service]
+ExecStart=/usr/bin/python3 /opt/unecos/hwbridge/unecos-hwbridged.py
+Restart=always
+RestartSec=2
+# root so nmcli/bluetoothctl/udisksctl work unattended on a headless appliance;
+# the daemon only ever listens on 127.0.0.1.
+User=root
+
+[Install]
+WantedBy=multi-user.target
