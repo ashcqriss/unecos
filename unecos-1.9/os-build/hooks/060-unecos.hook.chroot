@@ -1,0 +1,16 @@
+#!/bin/sh
+# live-build chroot hook: create the unecos user and enable UNECOS services.
+set -e
+
+echo "I: unecos hook — configuring users and services"
+
+id unecos >/dev/null 2>&1 || useradd -m -s /bin/bash unecos
+usermod -aG video,render,input,audio,netdev,bluetooth,plugdev unecos 2>/dev/null || true
+echo "unecos:unecos" | chpasswd     # live image convenience password; change for installs
+
+# resolve chromium binary name at boot time inside the kiosk unit instead of here
+systemctl enable unecos-kiosk.service
+systemctl enable unecos-hwbridged.service
+systemctl enable NetworkManager.service
+systemctl enable bluetooth.service || true
+systemctl set-default graphical.target

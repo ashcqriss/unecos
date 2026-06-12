@@ -1,0 +1,33 @@
+# UNECOS live image packages (chroot)
+# boot/base
+live-boot
+live-config
+systemd-sysv
+zstd
+keyboard-configuration
+console-setup
+sudo
+
+# graphics: tiny wayland kiosk compositor + browser
+cage
+chromium
+
+# hardware management (used by the UNECOS hardware bridge)
+network-manager
+bluez
+udisks2
+python3
+util-linux
+
+# audio
+alsa-utils
+pipewire
+pipewire-pulse
+wireplumber
+
+# firmware for real-world wifi/gpu (non-free-firmware archive area)
+firmware-linux
+firmware-iwlwifi
+firmware-realtek
+firmware-atheros
+firmware-brcm80211
