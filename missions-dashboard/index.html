@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<title>Mission Control — UNECOS</title>
+<meta name="description" content="A local missions dashboard that probes every connected tool and shows only real data. NASA / Liquid Glass / UNECOS designs.">
+<link rel="stylesheet" href="styles.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><rect width='16' height='16' fill='%2305080f'/><text x='2' y='12' font-family='monospace' font-size='11' fill='%2336d1ff'>%E2%97%88</text></svg>">
+</head>
+<body data-theme="nasa" data-layout="desktop">
+
+  <!-- The whole UI is rendered here by app.js. Panels appear only for tools
+       that returned real data when the engine probed them. -->
+  <div id="app"></div>
+
+  <!-- 1) the data store the page reads -->
+  <script src="data.js"></script>
+  <!-- 2) the program engine: probe → normalise → model → briefing -->
+  <script src="engine.js"></script>
+  <!-- 3) the UI: one DOM, three skins -->
+  <script src="app.js"></script>
+</body>
+</html>
